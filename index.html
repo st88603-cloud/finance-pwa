@@ -307,6 +307,558 @@
     .section-note { font-size: 11px; color: var(--text3); margin-bottom: 8px; }
     .invest-group-label { font-size: 11px; font-weight: 700; color: var(--invest-blue); letter-spacing: .4px; padding: 6px 0 4px; border-bottom: 1px solid var(--border); margin-bottom: 6px; margin-top: 4px; }
     .invest-add-panel { background: var(--bg3); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 12px; }
+      /* Warm journal theme: cream + sage, with readable text contrast */
+    :root {
+      --bg: #f6f3eb;
+      --bg2: #fffdf8;
+      --bg3: #eeeae0;
+      --bg4: #e3ded1;
+      --border: #d8d2c4;
+      --text: #292b25;
+      --text2: #50564b;
+      --text3: #686e62;
+      --accent: #55745d;
+      --accent2: #405f49;
+      --green: #39734a;
+      --green-bg: #e5eee3;
+      --green-light: #d4e3d1;
+      --orange: #a95628;
+      --orange-bg: #f7e9dc;
+      --red: #a84235;
+      --red-bg: #f7e6e1;
+      --blue-light: #e3e9e3;
+      --blue-bg: #edf1eb;
+      --yellow-light: #f3edcf;
+      --yellow-bg: #f7f2df;
+      --sat-bg: #f0f1e9;
+      --sat-text: #526a53;
+      --invest-blue: #486d68;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 5px 18px rgba(54, 56, 43, .08);
+    }
+    body { letter-spacing: .01em; }
+    .top-tabs { box-shadow: 0 2px 10px rgba(54,56,43,.04); }
+    .top-tabs button { color: var(--text2); }
+    .top-tabs button.active::after { height: 3px; }
+    .cal-header, .month-year-header, .port-header { padding-top: 14px; padding-bottom: 14px; }
+    .cal-nav-btn { background: var(--bg2); border-color: var(--border); color: var(--text2); }
+    .cal-day { background: var(--bg2); padding-top: 8px; }
+    .cal-day.empty { background: var(--bg); }
+    .cal-day.weekend { background: #f2f2eb; }
+    .cal-day.color-green { background: #e5eee3; }
+    .cal-day.color-blue { background: #ebf0ec; }
+    .cal-day.color-yellow { background: #f6f0dc; }
+    .cal-day.today .day-num { background: var(--accent); box-shadow: 0 2px 6px rgba(64,95,73,.22); }
+    .day-amount { font-size: 10px; }
+    .bottom-stats, .bottom-actions { background: var(--bg2); }
+    .bottom-stats { padding-top: 12px; padding-bottom: 12px; }
+    .stat-label { color: var(--text3); font-size: 10px; }
+    .stat-value { font-size: 12px; }
+    .action-btn { background: #f3f0e7; border-color: #ddd7c9; color: var(--text2); }
+    .month-card { border-color: #e2ddd1; box-shadow: 0 2px 8px rgba(54,56,43,.05); }
+    .month-card.current-month { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(85,116,93,.16); }
+    .month-year-summary { background: #eeece2; border-color: #d8d5c8; }
+    .sum-card { border-color: #e8e4d9; box-shadow: 0 1px 4px rgba(54,56,43,.035); }
+    .year-table th { color: var(--text2); }
+    .modal-overlay { background: rgba(39,42,34,.42); }
+    .modal { box-shadow: 0 -8px 32px rgba(34,38,30,.14); }
+    .record-item, .reg-item { background: #f1eee5; }
+    .record-item-cat, .form-label, .settings-section-title { color: var(--text3); }
+    .form-input { background: #f4f1e9; }
+    .type-btn { background: #f2efe7; }
+    .btn-primary, .numpad-btn.done, .btn-sm.add { background: var(--accent); }
+    .btn-primary:active, .numpad-btn.done:active { background: var(--accent2); }
+    .color-opt.green { background: #55745d; }
+    .color-opt.blue { background: #71847c; }
+    .color-opt.yellow { background: #b1843f; }
+    .settings-item { border-color: #e6e1d6; }
+    .port-chart-card, .port-summary-bar { box-shadow: 0 2px 10px rgba(54,56,43,.05); }
+    @media (max-width: 380px) {
+      .cal-day { padding-left: 1px; padding-right: 1px; }
+      .day-amount { font-size: 9px; }
+    }
+    /* Stronger layout treatment: retain the calendar workflow, add journal-like structure */
+    .top-tabs {
+      padding: 7px 8px 0;
+      gap: 4px;
+      background: #ebe9dd;
+      border-bottom: 1px solid #d8d6c9;
+    }
+    .top-tabs button {
+      margin: 0 1px;
+      padding: 11px 7px 13px;
+      border-radius: 12px 12px 0 0;
+      font-weight: 600;
+    }
+    .top-tabs button.active {
+      color: #314c38;
+      background: #fffdf8;
+    }
+    .top-tabs button.active::after { left: 18%; right: 18%; height: 3px; }
+    .cal-header {
+      background: #e8ecdf;
+      border-bottom-color: #d1d9ca;
+      padding: 16px 16px;
+    }
+    .cal-title { font-size: 20px; letter-spacing: .04em; }
+    .cal-title span { color: #46634d; }
+    .cal-nav-btn {
+      min-width: 42px;
+      height: 38px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: #f9f8f1;
+      border-color: #cdd5c6;
+      color: #405844;
+      box-shadow: 0 2px 5px rgba(46,61,44,.06);
+    }
+    .cal-weekdays {
+      padding: 2px 6px 0;
+      background: #f0efe6;
+      border-bottom: 0;
+    }
+    .cal-weekdays div { padding: 9px 0 7px; color: #596153; }
+    .cal-grid {
+      gap: 5px;
+      padding: 6px;
+      background: #f0efe6;
+      align-content: stretch;
+    }
+    .cal-day {
+      min-height: 58px;
+      padding: 7px 2px 4px;
+      border: 1px solid #e8e4d8;
+      border-radius: 11px;
+      background: #fffdf8;
+      box-shadow: 0 1px 3px rgba(49,53,41,.035);
+    }
+    .cal-day:active { background: #e6ecdf; transform: scale(.97); }
+    .cal-day.empty { background: transparent; border-color: transparent; box-shadow: none; }
+    .cal-day.weekend { background: #f7f6ef; }
+    .cal-day.color-green { background: #e4eddf; border-color: #d3dfcf; }
+    .cal-day.color-blue { background: #edf0e8; border-color: #dce2d7; }
+    .cal-day.color-yellow { background: #f5efd9; border-color: #e9dfc2; }
+    .cal-day.today { border: 2px solid #66806a; background: #edf2e8; }
+    .cal-day.today .day-num {
+      width: 27px; height: 27px;
+      background: #55745d;
+      color: #fffdf8;
+      box-shadow: 0 2px 6px rgba(49,76,56,.2);
+    }
+    .day-num { font-size: 14px; }
+    .day-amount { font-size: 10px; font-weight: 600; }
+    .bottom-stats {
+      margin: 0 10px;
+      padding: 12px 6px;
+      gap: 4px;
+      background: #e9ecdf;
+      border: 1px solid #d7ddcf;
+      border-radius: 14px 14px 0 0;
+    }
+    .stat-item + .stat-item { border-left: 1px solid #d1d8ca; }
+    .stat-label { color: #505b4d; font-size: 10px; font-weight: 500; }
+    .stat-value { color: #292d26; font-size: 12px; font-weight: 700; }
+    .bottom-actions {
+      padding: 9px 10px max(9px, env(safe-area-inset-bottom));
+      gap: 7px;
+      background: #fffdf8;
+      border-top: 0;
+    }
+    .action-btn {
+      min-height: 42px;
+      padding: 9px 5px;
+      background: #f1f0e7;
+      border: 1px solid #dcdccd;
+      border-radius: 13px;
+      color: #3f4c3e;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(49,53,41,.04);
+    }
+    .action-btn:active { background: #e4eadf; transform: translateY(1px); }
+    .month-year-header, .port-header { background: #e8ecdf; border-bottom-color: #d1d9ca; }
+    .month-card { border-radius: 15px; padding: 13px 8px 11px; }
+    .month-year-summary { border-radius: 16px; padding: 16px 14px; }
+    .sum-card { border-radius: 12px; }
+    .modal { border-radius: 20px 20px 0 0; }
+    .modal-header { background: #f4f3eb; }
+    .btn-primary { border-radius: 13px; box-shadow: 0 3px 8px rgba(49,76,56,.18); }
+    @media (max-width: 380px) {
+      .cal-grid { gap: 3px; padding: 4px; }
+      .cal-day { min-height: 54px; padding-left: 1px; padding-right: 1px; }
+      .bottom-stats { margin-left: 6px; margin-right: 6px; }
+      .action-btn { font-size: 10px; }
+    }
+    /* Illustrated month cards and journal-like monthly detail */
+    .mc-icon { width: 52px; height: 52px; display:flex; align-items:center; justify-content:center; }
+    .month-calendar-illustration { display:block; width:50px; height:50px; filter:drop-shadow(0 2px 2px rgba(54,67,49,.10)); }
+    .month-card { gap: 5px; }
+    .month-card.current-month .month-calendar-illustration { filter:drop-shadow(0 3px 4px rgba(63,91,63,.18)); }
+    .month-detail-hero { display:flex; align-items:center; gap:13px; padding:3px 2px 15px; }
+    .month-detail-art { width:60px; height:60px; flex:0 0 60px; display:flex; align-items:center; justify-content:center; background:#edf0e7; border:1px solid #dce2d5; border-radius:17px; }
+    .month-detail-art .month-calendar-illustration { width:50px; height:50px; }
+    .month-detail-heading-wrap { min-width:0; }
+    .month-detail-eyebrow { color:#64735f; font-size:9px; font-weight:700; letter-spacing:1.5px; margin-bottom:3px; }
+    .month-detail-heading { color:#2d382d; font-size:19px; font-weight:700; line-height:1.35; }
+    .month-detail-caption { color:#50594e; font-size:11px; margin-top:2px; }
+    .month-balance-card { position:relative; overflow:hidden; margin:0 0 18px; padding:15px 16px 14px; background:linear-gradient(135deg,#e8eee3 0%,#f4f1e6 100%); border:1px solid #d8e0d2; border-radius:17px; }
+    .month-balance-card::after { content:''; position:absolute; right:-22px; bottom:-34px; width:102px; height:102px; border:1px solid rgba(85,116,93,.12); border-radius:50%; box-shadow:0 0 0 12px rgba(255,255,255,.12),0 0 0 25px rgba(255,255,255,.10); }
+    .month-balance-top { display:flex; align-items:center; justify-content:space-between; }
+    .month-balance-label { color:#435442; font-size:12px; font-weight:700; }
+    .month-balance-mark { padding:3px 8px; border-radius:20px; color:#48624c; background:rgba(255,255,255,.65); font-size:10px; font-weight:600; }
+    .month-balance-value { position:relative; z-index:1; margin-top:7px; font-family:var(--mono); font-size:25px; font-weight:700; line-height:1.2; }
+    .month-balance-caption { color:#50594e; margin-top:5px; font-size:10px; }
+    .month-detail-group { margin:0 0 15px; }
+    .month-detail-group-title { display:flex; align-items:center; justify-content:space-between; margin:0 2px 7px; color:#374436; font-size:13px; font-weight:700; }
+    .month-detail-group-note { color:#687163; font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:.8px; }
+    .month-detail-list { overflow:hidden; padding:0 11px; background:#fbfaf5; border:1px solid #e4e2d7; border-radius:14px; }
+    .month-detail-list .month-detail-row { min-height:45px; padding:7px 1px; border-bottom:1px solid #e8e6dc; }
+    .month-detail-list .month-detail-row:last-child { border-bottom:0; }
+    .month-detail-left { display:flex; align-items:center; gap:9px; min-width:0; }
+    .month-detail-mark { width:25px; height:25px; display:flex; align-items:center; justify-content:center; flex:0 0 25px; border-radius:9px; font-size:12px; font-weight:700; }
+    .month-detail-mark.income { background:#e4eee2; color:#3e7048; }
+    .month-detail-mark.expense { background:#f5e8df; color:#a65336; }
+    .month-detail-mark.invest { background:#e8eee8; color:#49685b; }
+    .month-detail-list .month-detail-label { color:#41483e; font-size:12px; }
+    .month-detail-list .month-detail-value { color:#2e342d; font-family:var(--mono); font-size:13px; font-weight:700; white-space:nowrap; }
+    .month-detail-list .month-detail-value.amount-expense, .month-detail-list .month-detail-value.is-negative { color:#a65336; }
+    @media (max-width:380px) {
+      .month-balance-value { font-size:22px; }
+      .month-detail-list { padding:0 8px; }
+      .month-detail-left { gap:7px; }
+    }
+    /* Annual summary: illustrated metric cards, matched to the journal palette */
+    .month-year-summary {
+      position:relative;
+      flex:0 0 auto;
+      overflow:visible;
+      margin:8px 10px 16px;
+      padding:17px 14px 15px;
+      background:linear-gradient(155deg,#f1f0e6 0%,#e9ecdf 100%);
+      border:1px solid #d5dccf;
+      border-radius:18px;
+      box-shadow:0 4px 14px rgba(54,64,47,.07);
+    }
+    .summary-title {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      margin:0 1px 13px;
+      color:#303a30;
+      font-size:15px;
+      letter-spacing:.02em;
+    }
+    .summary-title::before {
+      content:'';
+      width:5px;
+      height:22px;
+      flex:0 0 5px;
+      border-radius:5px;
+      background:#66806a;
+      box-shadow:0 2px 5px rgba(73,101,75,.2);
+    }
+    .summary-title::after {
+      content:'YEAR IN REVIEW';
+      margin-left:auto;
+      color:#62705e;
+      font-family:var(--mono);
+      font-size:8px;
+      font-weight:500;
+      letter-spacing:1px;
+    }
+    .sum-grid { gap:9px; }
+    .sum-card {
+      min-height:70px;
+      padding:11px 10px;
+      background:linear-gradient(145deg,#fffefa 0%,#faf8f0 100%);
+      border:1px solid #e1e2d7;
+      border-radius:14px;
+      box-shadow:0 2px 7px rgba(53,60,46,.055), inset 0 1px 0 rgba(255,255,255,.8);
+      transition:transform .16s ease, box-shadow .16s ease;
+    }
+    .sum-card:active { transform:translateY(1px); box-shadow:0 1px 3px rgba(53,60,46,.06); }
+    .sum-card-inner { gap:9px; }
+    .sum-icon-circle {
+      width:40px;
+      height:40px;
+      border:1px solid rgba(89,105,82,.10);
+      border-radius:13px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    .sum-icon-svg, .sum-icon-svg svg { width:20px; height:20px; }
+    .sum-card-content { gap:3px; }
+    .sum-card-label { color:#50594e; font-size:10px; font-weight:600; line-height:1.35; }
+    .sum-card-val { color:#2d342d !important; font-size:14px; line-height:1.35; letter-spacing:-.02em; }
+    .sum-card-val.red { color:#a65336 !important; }
+    .ratio-badge {
+      padding:2px 6px;
+      background:#e5ecdf;
+      color:#445b45;
+      border:1px solid #d9e2d4;
+      border-radius:20px;
+      font-size:9px;
+      font-weight:600;
+    }
+    .sum-grid .sum-card:nth-child(4) {
+      background:linear-gradient(145deg,#f8f8f0,#f1f3e9);
+    }
+    .sum-grid .sum-card:nth-child(4) .sum-card-inner { min-height:44px; }
+    .sum-grid .sum-card:nth-child(4) .sum-card-inner > svg { filter:drop-shadow(0 2px 2px rgba(65,87,65,.10)); }
+    .sum-grid .sum-card:nth-child(4) .sum-card-inner > svg circle:nth-child(2) { stroke:#66806a !important; }
+    .sum-grid .sum-card:nth-child(4) .sum-card-inner > svg circle:nth-child(3) { stroke:#b47c5d !important; }
+    @media (max-width:380px) {
+      .month-year-summary { margin-left:7px; margin-right:7px; padding:15px 11px 12px; }
+      .sum-grid { gap:7px; }
+      .sum-card { padding:10px 8px; }
+      .sum-card-inner { gap:7px; }
+      .sum-icon-circle { width:36px; height:36px; border-radius:12px; }
+      .sum-icon-svg, .sum-icon-svg svg { width:18px; height:18px; }
+      .sum-card-val { font-size:12px; }
+    }
+    /* Date header and common actions: forest-note illustration, same fine-line icon set */
+    .cal-header, .month-year-header {
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      margin:8px 10px;
+      padding:13px 12px;
+      background:linear-gradient(105deg,#f4f3e9 0%,#edf0e5 65%,#e7ecdf 100%);
+      border:1px solid #d5ddcf;
+      border-radius:18px;
+      box-shadow:0 3px 11px rgba(53,65,48,.065);
+    }
+    .cal-header::after, .month-year-header::after {
+      content:'';
+      position:absolute;
+      z-index:0;
+      pointer-events:none;
+      right:0;
+      bottom:0;
+      width:48%;
+      height:100%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg fill='%23748b70'%3E%3Cpath d='M24 100 48 38 72 100zm12-37h24M42 56h12M46 38h4v62h-4z'/%3E%3Cpath d='m86 100 27-70 27 70zm13-42h28m-23-17h18m-13-17h8v76h-8z'/%3E%3Cpath d='m147 100 22-58 22 58zm10-34h24m-19-15h14m-10-9h5v58h-5z'/%3E%3Cpath d='m190 100 29-75 29 75zm13-45h32m-27-17h22m-16-13h10v75h-10z'/%3E%3C/g%3E%3Cpath d='M0 94c36-7 63 4 98-1s66-8 99 0 49 2 71-2v9H0z' fill='%236a8268'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:right bottom;
+      background-size:auto 100%;
+      opacity:.14;
+    }
+    .cal-header > *, .month-year-header > * { position:relative; z-index:1; }
+    .cal-header .cal-title { display:flex; align-items:baseline; gap:8px; letter-spacing:.02em; }
+    .cal-header .cal-title .cal-year {
+      display:inline-flex;
+      padding:3px 7px;
+      border:1px solid rgba(89,112,84,.15);
+      border-radius:9px;
+      background:rgba(255,253,248,.76);
+      color:#405d45 !important;
+      font-family:var(--mono);
+      font-size:12px;
+      letter-spacing:0;
+    }
+    .cal-header .cal-title .cal-month { color:#29372c; font-size:21px; font-weight:700; }
+    .cal-header .cal-nav-btn, .month-year-header .cal-nav-btn {
+      border-color:#d0d9ca;
+      background:rgba(255,253,248,.82);
+      color:#405844;
+      box-shadow:0 2px 5px rgba(46,61,44,.055);
+    }
+    .bottom-actions { gap:8px; padding-left:10px; padding-right:10px; }
+    .bottom-actions .action-btn {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      min-height:46px;
+      padding:7px 5px;
+      font-size:11px;
+    }
+    .action-icon {
+      display:flex;
+      width:28px;
+      height:28px;
+      flex:0 0 28px;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(89,105,82,.11);
+      border-radius:9px;
+      background:#e7ede2;
+      color:#4c6a50;
+    }
+    .action-icon svg {
+      width:17px;
+      height:17px;
+      fill:none;
+      stroke:currentColor;
+      stroke-width:1.75;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .bottom-actions .action-btn:first-child .action-icon { background:#f4e9e0; color:#a65336; }
+    .bottom-actions .action-btn:nth-child(2) .action-icon { background:#e4eee2; color:#3e7048; }
+    .bottom-actions .action-btn:nth-child(3) .action-icon { background:#e8eee8; color:#49685b; }
+    @media (max-width:380px) {
+      .cal-header, .month-year-header { margin-left:6px; margin-right:6px; padding-left:9px; padding-right:9px; }
+      .bottom-actions { gap:5px; padding-left:7px; padding-right:7px; }
+      .bottom-actions .action-btn { gap:5px; font-size:10px; }
+      .action-icon { width:25px; height:25px; flex-basis:25px; }
+      .action-icon svg { width:15px; height:15px; }
+    }
+    /* Refined date controls: larger pictograms, unified date chips, botanical paper mark */
+    .cal-header::after, .month-year-header::after {
+      width:36%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cpath d='M25 94C55 73 86 51 135 16' fill='none' stroke='%236b8268' stroke-width='2.2' stroke-linecap='round'/%3E%3Cg fill='%2392a28a' stroke='%236b8268' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M47 79C33 79 26 70 30 60c12 0 20 7 17 19Z'/%3E%3Cpath d='M61 69C54 57 58 47 69 41c8 11 4 22-8 28Z'/%3E%3Cpath d='M73 60c-1-15 7-23 19-22 2 13-5 22-19 22Z'/%3E%3Cpath d='M89 49c-8-13-5-24 6-30 10 9 8 21-6 30Z'/%3E%3Cpath d='M104 38c-1-14 7-22 19-22 2 12-5 21-19 22Z'/%3E%3Cpath d='M117 28c8-11 19-12 27-4-6 11-17 14-27 4Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:auto 88%;
+      opacity:.17;
+    }
+    .cal-header .cal-title { gap:7px; align-items:center; }
+    .cal-header .cal-title .cal-year, .cal-header .cal-title .cal-month {
+      display:inline-flex;
+      min-height:36px;
+      align-items:center;
+      padding:4px 10px;
+      border:1px solid rgba(89,112,84,.16);
+      border-radius:11px;
+      background:rgba(255,253,248,.82);
+      color:#354a39 !important;
+      font-family:var(--font);
+      font-size:17px;
+      font-weight:700;
+      line-height:1;
+      letter-spacing:.01em;
+      box-shadow:0 1px 3px rgba(54,67,49,.035);
+    }
+    .bottom-actions .action-btn {
+      min-height:58px;
+      gap:7px;
+      padding:7px 5px;
+      border-radius:15px;
+      font-size:11px;
+      font-weight:650;
+      box-shadow:0 3px 8px rgba(49,53,41,.07), inset 0 1px 0 rgba(255,255,255,.72);
+    }
+    .action-icon {
+      width:38px;
+      height:38px;
+      flex-basis:38px;
+      border-radius:12px;
+      border-color:rgba(89,105,82,.14);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 3px rgba(49,53,41,.045);
+    }
+    .action-icon svg { width:24px; height:24px; stroke-width:2; }
+    .bottom-actions .action-btn:first-child .action-icon { background:linear-gradient(145deg,#f9eee5,#f0e3d9); }
+    .bottom-actions .action-btn:nth-child(2) .action-icon { background:linear-gradient(145deg,#edf3e9,#e0ebdf); }
+    .bottom-actions .action-btn:nth-child(3) .action-icon { background:linear-gradient(145deg,#eef2eb,#e1e9e1); }
+    @media (max-width:380px) {
+      .cal-header .cal-title { gap:5px; }
+      .cal-header .cal-title .cal-year, .cal-header .cal-title .cal-month { min-height:33px; padding:4px 8px; font-size:15px; }
+      .bottom-actions .action-btn { min-height:56px; gap:5px; font-size:10px; }
+      .action-icon { width:34px; height:34px; flex-basis:34px; }
+      .action-icon svg { width:22px; height:22px; }
+    }
+    /* Quiet paper header and clearer calendar day markers */
+    .cal-header::after, .month-year-header::after { display:none; }
+    .cal-header, .month-year-header {
+      background-color:#f3f1e7;
+      background-image:repeating-linear-gradient(to bottom,transparent 0 23px,rgba(105,126,101,.045) 24px,transparent 25px),linear-gradient(110deg,#f6f3eb 0%,#edf0e5 100%);
+      border-color:#d4dccf;
+    }
+    .cal-day.color-green { background:#c5dcbc; border-color:#a9c89d; }
+    .cal-day.color-blue { background:#c5d9eb; border-color:#a8c2db; }
+    .cal-day.color-yellow { background:#f0dc9d; border-color:#dac579; }
+    .color-opt.green { background:#5c8d53; }
+    .color-opt.blue { background:#5d84b4; }
+    .color-opt.yellow { background:#d49a36; }
+    .color-opt.selected { box-shadow:0 0 0 2px #fffdf8, 0 0 0 4px #3f5542; }
+    /* Friendly hand-drawn details for the three date actions */
+    .bottom-actions .action-btn { border-color:#d9d8cb; background:linear-gradient(150deg,#fffdf8,#f5f2e9); }
+    .action-icon { border-radius:13px; }
+    .action-icon svg { stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; }
+    .bottom-actions .action-btn:first-child .action-icon { color:#a65336; }
+    .bottom-actions .action-btn:nth-child(2) .action-icon { color:#3e7048; }
+    .bottom-actions .action-btn:nth-child(3) .action-icon { color:#49685b; }
+    /* Sunrise between two mountain ridges, contained behind the year/month title */
+    .cal-header { min-height:72px; padding-top:8px; padding-bottom:8px; }
+    .cal-header .cal-title, .month-year-header .cal-title {
+      position:relative;
+      isolation:isolate;
+      z-index:1;
+    }
+    .cal-header .cal-title::after, .month-year-header .cal-title::after {
+      content:'';
+      position:absolute;
+      z-index:-1;
+      left:50%;
+      bottom:-10px;
+      width:150px;
+      height:43px;
+      transform:translateX(-50%);
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 64'%3E%3Ccircle cx='90' cy='39' r='21' fill='%23d9b567' fill-opacity='.58'/%3E%3Cpath d='M0 62 47 22q2-2 4 0l40 40z' fill='%2393a58c' fill-opacity='.48'/%3E%3Cpath d='m87 62 43-44q2-2 4 0l46 44z' fill='%237f947c' fill-opacity='.43'/%3E%3Cpath d='M0 62h180' fill='none' stroke='%236f856d' stroke-opacity='.45' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:center bottom;
+      background-size:100% 100%;
+      opacity:.72;
+    }
+    .cal-header .cal-title .cal-year, .cal-header .cal-title .cal-month { background:rgba(255,253,248,.60); }
+    @media (max-width:380px) {
+      .cal-header { min-height:68px; }
+      .cal-header .cal-title::after, .month-year-header .cal-title::after { width:132px; height:39px; }
+    }
+    /* Keep the sunrise in its own right-side slot, clear of both month arrows */
+    .cal-header, .month-year-header {
+      display:grid;
+      grid-template-columns:38px max-content minmax(52px,1fr) 38px;
+      align-items:center;
+      column-gap:5px;
+    }
+    .cal-header > .cal-nav-btn:first-child, .month-year-header > .cal-nav-btn:first-child { grid-column:1; grid-row:1; width:38px; min-width:38px; padding-left:0; padding-right:0; }
+    .cal-header > .cal-nav-btn:first-child, .month-year-header > .cal-nav-btn:first-child { grid-column:1; }
+    .cal-header > .cal-nav-btn:last-child, .month-year-header > .cal-nav-btn:last-child { grid-column:3; }    .cal-header > .cal-title, .month-year-header > .cal-title { grid-column:2; grid-row:1; justify-self:center; }
+    .cal-header > .cal-nav-btn:last-child, .month-year-header > .cal-nav-btn:last-child { grid-column:4; grid-row:1; width:38px; min-width:38px; padding-left:0; padding-right:0; }
+    .cal-header .cal-title::after, .month-year-header .cal-title::after { display:none; }
+    .cal-header::after, .month-year-header::after {
+      display:block;
+      position:relative;
+      grid-column:3;
+      grid-row:1;
+      align-self:center;
+      justify-self:stretch;
+      width:100%;
+      height:46px;
+      right:auto;
+      bottom:auto;
+      transform:none;
+      z-index:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 64'%3E%3Ccircle cx='70' cy='39' r='18' fill='%23d9b567' fill-opacity='.72' stroke='%23b18d4d' stroke-opacity='.52' stroke-width='1.2'/%3E%3Cpath d='M1 59 37 10q1-2 3 0l25 49Z' fill='%2395a88f' fill-opacity='.65' stroke='%23768c75' stroke-opacity='.72' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m68 59 29-30q1-1 2 0l28 30Z' fill='%23b8c5ae' fill-opacity='.78' stroke='%238a9d84' stroke-opacity='.78' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M2 59h124' fill='none' stroke='%236e846d' stroke-opacity='.55' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:center bottom;
+      background-size:100% 100%;
+      opacity:.9;
+    }
+    @media (max-width:380px) {
+      .cal-header, .month-year-header { grid-template-columns:34px max-content minmax(42px,1fr) 34px; column-gap:3px; }
+      .cal-header > .cal-nav-btn:first-child, .month-year-header > .cal-nav-btn:first-child,
+      .cal-header > .cal-nav-btn:last-child, .month-year-header > .cal-nav-btn:last-child { width:34px; min-width:34px; }
+      .cal-header::after, .month-year-header::after { height:41px; }
+    }
+    /* Plain calendar headers with centered year/month */
+    .cal-header, .month-year-header {
+      grid-template-columns:38px minmax(0,1fr) 38px;
+      background-color:#f3f1e7;
+      background-image:linear-gradient(110deg,#f6f3eb 0%,#edf0e5 100%);
+    }
+    .cal-header::after, .month-year-header::after,
+    .cal-header .cal-title::after, .month-year-header .cal-title::after { display:none; }
+    .cal-header > .cal-nav-btn:first-child, .month-year-header > .cal-nav-btn:first-child { grid-column:1; }
+    .cal-header > .cal-nav-btn:last-child, .month-year-header > .cal-nav-btn:last-child { grid-column:3; }    .cal-header > .cal-title, .month-year-header > .cal-title {
+      grid-column:2;
+      justify-self:center;
+      text-align:center;
+    }
+    @media (max-width:380px) {
+      .cal-header, .month-year-header { grid-template-columns:34px minmax(0,1fr) 34px; }
+    }
   </style>
 </head>
 <body>
@@ -332,9 +884,9 @@
     <div class="cal-grid" id="cal-grid"></div>
     <div class="bottom-stats" id="month-stats"></div>
     <div class="bottom-actions">
-      <button class="action-btn" onclick="openRegModal('expense')">💳 常態支出</button>
-      <button class="action-btn" onclick="openRegModal('income')">💰 常態收入</button>
-      <button class="action-btn" onclick="openRegModal('invest')">📈 投資項目</button>
+      <button class="action-btn" onclick="openRegModal('expense')"><span class="action-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5.5h14a2 2 0 0 1 2 2v19l-3-1.8-3 1.8-3-1.8-3 1.8-2-1.2V7.5a2 2 0 0 1 2-2zM13 10.5h6M13 14.5h6"/><path d="M16 19.2c-1.6-1.3-3.4.8 0 3.2 3.4-2.4 1.6-4.5 0-3.2z" fill="#d68c72" stroke="none"/></svg></span><span>常態支出</span></button>
+      <button class="action-btn" onclick="openRegModal('income')"><span class="action-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10h20v16H6a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2zM8 10V7h10M21 15h5v6h-5a3 3 0 0 1 0-6z"/><circle cx="23" cy="18" r=".8" fill="#d4a64f" stroke="none"/><circle cx="21" cy="7" r="3.4" fill="#f1dfad" stroke="#9a7a3e"/><path d="M21 5.2v3.6M19.9 6.1h1.7a.9.9 0 1 1 0 1.8h-1.7" stroke="#8b6d38" stroke-width="1.1"/></svg></span><span>常態收入</span></button>
+      <button class="action-btn" onclick="openRegModal('invest')"><span class="action-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="22" r="8"/><path d="M16 22V11M16 16c-4.2 0-6.2-2.1-6.7-5.8 3.8-.1 6.1 1.8 6.7 5.8ZM16 12c.4-3.8 2.8-5.8 6.7-5.8-.4 3.7-2.5 5.8-6.7 5.8Z"/><path d="M12.5 22h7" stroke="#78906d" stroke-width="1.2"/></svg></span><span>投資項目</span></button>
     </div>
   </div>
 
@@ -465,3 +1017,17 @@
 <script src="app.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

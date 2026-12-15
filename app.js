@@ -222,7 +222,7 @@ function switchView(v) {
 function renderCalendar() {
   const y = currentYear, m = currentMonth;
   // Change 2: year in dark-green via .cal-year class
-  document.getElementById('cal-title').innerHTML = `<span class="cal-year">${y}</span> ${m+1}月`;
+  document.getElementById('cal-title').innerHTML = `<span class="cal-year">${y}</span><span class="cal-month">${m+1}月</span>`;
 
   const firstDay    = new Date(y, m, 1).getDay();
   const daysInMonth = new Date(y, m+1, 0).getDate();
@@ -675,23 +675,29 @@ function closeRegModal(e) {
 
 // ===== MONTH VIEW =====
 // SVG icons (inline, reused across cards)
-const ICON_EXPENSE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,9.256c-1.654,0-3,1.346-3,3s1.346,3,3,3,3-1.346,3-3-1.346-3-3-3Zm0,5c-1.103,0-2-.897-2-2s.897-2,2-2,2,.897,2,2-.897,2-2,2Zm10.11,.609c-.304-.094-1.315-.433-2.48-1.065,.988-.948,1.898-2.176,2.635-3.958,.525-1.269,.158-2.698-.915-3.557l-4.622-3.701c-.641-.512-1.471-.7-2.276-.518-.789,.179-1.438,.689-1.781,1.401-.462,.957-.984,1.708-1.544,2.343-.893-1.244-1.57-2.558-1.992-3.921-.355-1.148-1.346-1.89-2.523-1.89H2C.897,0,0,.897,0,2c0,.872,.564,1.607,1.344,1.88-.217,.32-.344,.705-.344,1.12,0,.872,.564,1.607,1.344,1.88-.217,.32-.344,.705-.344,1.12,0,1.103,.897,2,2,2h1.332c-1.204,.885-2.376,2.014-3.419,3.775-.767,1.296-.453,2.934,.746,3.894l4.671,3.74c.481,.386,1.08,.591,1.692,.591,.157,0,.314-.014,.471-.041,.734-.128,1.372-.554,1.75-1.168,.84-1.367,1.782-2.31,2.756-3.069v2.278c0,1.103,.897,2,2,2,.414,0,.8-.127,1.12-.344,.273,.78,1.009,1.344,1.88,1.344,.414,0,.8-.127,1.12-.344,.273,.78,1.009,1.344,1.88,1.344,1.103,0,2-.897,2-2v-4.611c0-1.178-.742-2.168-1.89-2.523ZM4,9c-.551,0-1-.449-1-1s.449-1,1-1h1.5c.276,0,.5-.224,.5-.5s-.224-.5-.5-.5H3c-.551,0-1-.449-1-1s.449-1,1-1h1.5c.276,0,.5-.224,.5-.5s-.224-.5-.5-.5H2c-.551,0-1-.449-1-1s.449-1,1-1H6.611c.741,0,1.342,.455,1.568,1.186,.471,1.52,1.23,2.98,2.238,4.354-.911,.835-1.904,1.443-2.929,2.063-.217,.131-.434,.263-.652,.397h-2.836Zm6.392,11.268c-.231,.376-.611,.627-1.069,.707-.489,.084-.986-.042-1.367-.346l-4.671-3.74c-.807-.646-1.021-1.741-.511-2.604,1.533-2.59,3.414-3.728,5.232-4.827,2.002-1.211,4.073-2.463,5.565-5.555,.21-.436,.611-.749,1.102-.86,.508-.115,1.03,.002,1.431,.322l4.622,3.701c.722,.579,.97,1.541,.616,2.394-1.386,3.35-3.382,4.557-5.495,5.834-1.877,1.135-3.817,2.308-5.455,4.973Zm12.608,1.732c0,.551-.448,1-1,1s-1-.449-1-1v-2.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5c0,.551-.448,1-1,1s-1-.449-1-1v-2.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5c0,.551-.448,1-1,1s-1-.449-1-1v-2.999c.454-.3,.911-.578,1.364-.851,.827-.5,1.664-1.01,2.469-1.65,1.377,.792,2.626,1.21,2.982,1.32,.731,.227,1.186,.827,1.186,1.568v4.611Z"/></svg>`;
-const ICON_INCOME  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23.181,9.655c-.496-.452-1.141-.674-1.809-.652-.67.032-1.288.322-1.739.818l-3.732,4.102c-.314-1.108-1.335-1.922-2.543-1.922h-.261c.559-.582.903-1.37.903-2.237,0-2.777-2.082-5.598-4.487-6.481.467-.317.958-.749,1.3-1.312.243-.4.25-.884.019-1.296-.233-.416-.673-.673-1.146-.673h-3.371c-.474,0-.913.258-1.146.673-.231.412-.225.896.019,1.296.342.563.833.995,1.3,1.312-2.405.883-4.487,3.704-4.487,6.481,0,.889.362,1.696.946,2.281-1.668.266-2.946,1.715-2.946,3.456v5c0,1.93,1.57,3.5,3.5,3.5h5.965c2.707,0,5.292-1.159,7.093-3.181l6.806-7.639c.911-1.022.829-2.604-.183-3.526ZM6.04,1.45c-.073-.121-.031-.231,0-.287.021-.039.105-.164.275-.164h3.371c.17,0,.254.125.275.164.03.055.072.166,0,.287-.521.855-1.562,1.35-1.96,1.514-.398-.165-1.439-.659-1.96-1.514Zm1.96,2.55c2.43,0,5,2.962,5,5.763,0,1.234-1.01,2.237-2.25,2.237h-5.5c-1.24,0-2.25-1.003-2.25-2.237,0-2.801,2.57-5.763,5-5.763Zm14.617,8.516l-6.806,7.639c-1.611,1.809-3.925,2.846-6.347,2.846H3.5c-1.379,0-2.5-1.122-2.5-2.5v-5c0-1.378,1.121-2.5,2.5-2.5h9.857c.905,0,1.643.737,1.643,1.642,0,.812-.606,1.511-1.398,1.624l-6.161.737c-.274.033-.47.282-.437.556.032.274.282.464.556.437l6.173-.739c1.021-.146,1.844-.878,2.145-1.824l4.496-4.94c.271-.298.643-.473,1.046-.492.398-.018.789.12,1.088.393.609.555.658,1.506.11,2.122Z"/></svg>`;
-const ICON_BALANCE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,12c0,.552-.448,1-1,1s-1-.448-1-1,.448-1,1-1,1,.448,1,1Zm5,.5v3c0,.827-.673,1.5-1.5,1.5h-.213c-.853,1.846-2.389,3.278-4.287,3.997v.503c0,1.379-1.122,2.5-2.5,2.5-1.208,0-2.217-.86-2.45-2h-3.101c-.232,1.14-1.242,2-2.45,2-1.378,0-2.5-1.121-2.5-2.5v-.502C1.688,19.748-.336,16.469,.046,12.897c.134-1.248,.589-2.408,1.279-3.408-.819-.551-1.325-1.479-1.325-2.489,0-1.654,1.346-3,3-3,.276,0,.5,.224,.5,.5s-.224,.5-.5,.5c-1.103,0-2,.897-2,2,0,.7,.364,1.341,.948,1.702,1.486-1.652,3.679-2.702,6.065-2.702h7.118c.343-1.285,1.326-2.303,2.811-2.893,.465-.184,.99-.127,1.402,.153,.411,.279,.657,.743,.657,1.241v3.124c1.121,.873,1.994,2.054,2.497,3.374h.003c.603,0,1.5,.399,1.5,1.5Zm-1,0c0-.401-.273-.494-.504-.5h-.353c-.216,0-.408-.14-.476-.345-.437-1.342-1.312-2.54-2.461-3.375-.13-.094-.207-.244-.207-.404v-3.374c0-.169-.08-.319-.219-.414-.141-.096-.314-.112-.471-.051-.923,.366-2.068,1.107-2.282,2.551-.038,.251-.248,.427-.51,.427l-7.505-.015c-3.549,0-6.612,2.637-6.973,6.003-.344,3.22,1.553,6.166,4.615,7.165,.206,.067,.345,.259,.345,.476v.856c0,.827,.673,1.5,1.5,1.5s1.5-.673,1.5-1.5c0-.276,.224-.5,.5-.5h4c.276,0,.5,.224,.5,.5,0,.827,.673,1.5,1.5,1.5s1.5-.673,1.5-1.5v-.856c0-.217,.139-.408,.345-.476,1.885-.614,3.398-2.021,4.152-3.857,.077-.188,.26-.311,.462-.311h.541c.276,0,.5-.225,.5-.5v-3ZM6.5,4.5c.276,0,.5-.224,.5-.5,0-1.654,1.346-3,3-3s3,1.346,3,3c0,.276,.224,.5,.5,.5s.5-.224,.5-.5c0-2.206-1.794-4-4-4S6,1.794,6,4c0,.276,.224,.5,.5,.5Z"/></svg>`;
-const ICON_INVEST  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.83,5.268c1.11-.592,2.461-1.581,3.06-3.087,.193-.486,.133-1.018-.166-1.458-.307-.453-.815-.724-1.36-.724h-6.728c-.544,0-1.053,.271-1.36,.724-.299,.44-.359,.972-.167,1.458,.599,1.506,1.95,2.495,3.06,3.087C5.238,6.62,1,13.094,1,18.25c0,3.17,2.58,5.75,5.75,5.75h10.5c3.17,0,5.75-2.58,5.75-5.75,0-5.156-4.238-11.63-9.17-12.982ZM8.039,1.812c-.094-.236,0-.432,.064-.526,.121-.179,.32-.285,.533-.285h6.728c.212,0,.412,.106,.533,.285,.064,.095,.158,.29,.064,.527-.788,1.982-3.337,2.952-3.961,3.163-.625-.21-3.169-1.174-3.96-3.164Zm9.211,21.188H6.75c-2.619,0-4.75-2.131-4.75-4.75,0-5.349,4.849-12.25,10-12.25s10,6.901,10,12.25c0,2.619-2.131,4.75-4.75,4.75Zm-1.25-5.626c0,1.448-1.178,2.626-2.626,2.626h-.874v1.5c0,.276-.224,.5-.5,.5s-.5-.224-.5-.5v-1.5h-.926c-.979,0-1.891-.526-2.381-1.374-.139-.239-.057-.545,.182-.683,.239-.14,.544-.057,.683,.182,.312,.54,.894,.875,1.516,.875h2.8c.896,0,1.626-.729,1.626-1.626,0-.803-.575-1.478-1.368-1.605l-3.422-.55c-1.28-.206-2.209-1.296-2.209-2.593,0-1.448,1.178-2.626,2.626-2.626h.874v-1.5c0-.276,.224-.5,.5-.5s.5,.224,.5,.5v1.5h.926c.978,0,1.891,.527,2.381,1.375,.139,.239,.057,.545-.182,.683-.241,.138-.544,.056-.683-.182-.312-.54-.894-.875-1.516-.875h-2.8c-.896,0-1.626,.729-1.626,1.626,0,.803,.575,1.478,1.368,1.605l3.422,.55c1.28,.206,2.209,1.296,2.209,2.593Z"/></svg>`;
-const ICON_INTEREST= `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.477 6c-3.72 0-6.524 1.29-6.524 3v6.294c-1.053-.792-2.851-1.294-4.976-1.294-3.407 0-5.977 1.29-5.977 3v4c0 1.71 2.569 3 5.977 3 2.534 0 4.603-.715 5.497-1.785.976 1.07 3.235 1.785 6.003 1.785 3.719 0 6.523-1.29 6.523-3v-12c0-1.71-2.805-3-6.523-3zm5.523 11c0 .944-2.362 2-5.523 2s-5.524-1.056-5.524-2v-2.364c1.134.832 3.139 1.364 5.524 1.364s4.389-.532 5.523-1.364zm0-4c0 .944-2.362 2-5.523 2s-5.524-1.056-5.524-2v-2.364c1.134.832 3.139 1.364 5.524 1.364s4.389-.532 5.523-1.364zm-5.523-6c3.161 0 5.523 1.056 5.523 2s-2.362 2-5.523 2-5.524-1.056-5.524-2 2.362-2 5.524-2zm-11.5 8c2.933 0 4.976 1.054 4.976 2s-2.043 2-4.976 2c-2.849 0-4.977-1.056-4.977-2s2.128-2 4.977-2zm0 8c-2.849 0-4.977-1.056-4.977-2v-2.294c1.053.792 2.852 1.294 4.977 1.294s3.922-.502 4.976-1.294v2.294c0 .946-2.043 2-4.976 2zm11.5 0c-3.162 0-5.524-1.056-5.524-2v-2.364c1.134.832 3.139 1.364 5.524 1.364s4.389-.532 5.523-1.364v2.364c0 .944-2.362 2-5.523 2zm-12.351-16.499c.125 0 .24-.002.344-.006l.03 4.009c.002.275.226.496.5.496h.004c.276-.002.498-.228.496-.504l-.03-4.004c.12.005.252.009.404.009 1.085 0 2.894-.17 3.925-1.202.974-.973 1.19-2.621 1.201-3.832.004-.393-.147-.763-.425-1.041-.278-.278-.659-.425-1.041-.426-1.211.011-2.858.228-3.833 1.201-.303.303-.529.675-.701 1.074-.172-.399-.398-.771-.701-1.074-.975-.973-2.622-1.19-3.833-1.201-.398-.008-.764.148-1.041.426-.277.278-.429.648-.425 1.041.011 1.211.228 2.859 1.201 3.832 1.031 1.031 2.84 1.202 3.925 1.202zm2.282-4.593c.773-.773 2.296-.901 3.134-.908h.004c.122 0 .236.047.321.133.087.086.134.202.133.325-.007.839-.135 2.361-.908 3.134-.832.832-2.603.946-3.587.903-.006-.139-.005-.299-.006-.448.01-1.004.188-2.418.909-3.139zm-6.275-.775c.085-.086.199-.133.321-.133h.004c.838.007 2.36.135 3.134.908.725.725.902 2.164.909 3.171-.001.139 0 .29-.006.415-.982.043-2.754-.07-3.586-.903-.773-.773-.901-2.295-.908-3.134 0-.123.046-.239.133-.325z"/></svg>`;
-const ICON_STOCK   = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.83,5.268c1.11-.592,2.461-1.581,3.06-3.087,.193-.486,.133-1.018-.166-1.458-.307-.453-.815-.724-1.36-.724h-6.728c-.544,0-1.053,.271-1.36,.724-.299,.44-.359,.972-.167,1.458,.599,1.506,1.95,2.495,3.06,3.087C5.238,6.62,1,13.094,1,18.25c0,3.17,2.58,5.75,5.75,5.75h10.5c3.17,0,5.75-2.58,5.75-5.75,0-5.156-4.238-11.63-9.17-12.982ZM8.039,1.812c-.094-.236,0-.432,.064-.526,.121-.179,.32-.285,.533-.285h6.728c.212,0,.412,.106,.533,.285,.064,.095,.158,.29,.064,.527-.788,1.982-3.337,2.952-3.961,3.163-.625-.21-3.169-1.174-3.96-3.164Zm9.211,21.188H6.75c-2.619,0-4.75-2.131-4.75-4.75,0-5.349,4.849-12.25,10-12.25s10,6.901,10,12.25c0,2.619-2.131,4.75-4.75,4.75Zm-1.25-5.626c0,1.448-1.178,2.626-2.626,2.626h-.874v1.5c0,.276-.224,.5-.5,.5s-.5-.224-.5-.5v-1.5h-.926c-.979,0-1.891-.526-2.381-1.374-.139-.239-.057-.545,.182-.683,.239-.14,.544-.057,.683,.182,.312,.54,.894,.875,1.516,.875h2.8c.896,0,1.626-.729,1.626-1.626,0-.803-.575-1.478-1.368-1.605l-3.422-.55c-1.28-.206-2.209-1.296-2.209-2.593,0-1.448,1.178-2.626,2.626-2.626h.874v-1.5c0-.276,.224-.5,.5-.5s.5,.224,.5,.5v1.5h.926c.978,0,1.891,.527,2.381,1.375,.139,.239,.057,.545-.182,.683-.241,.138-.544,.056-.683-.182-.312-.54-.894-.875-1.516-.875h-2.8c-.896,0-1.626,.729-1.626,1.626,0,.803,.575,1.478,1.368,1.605l3.422,.55c1.28,.206,2.209,1.296,2.209,2.593Z"/></svg>`;
+const ICON_EXPENSE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-2.5-1.6L12 20.5l-2.5-1.6L7 20.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 8h5M9.5 11.5h5M12 15.5h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+const ICON_INCOME = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.5 7.5h17v12h-17zM3.5 10l3-3M7 7.5l2.2-3h7.4l2.2 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 13.5h5.5v3H15a1.5 1.5 0 0 1 0-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 15h.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const ICON_BALANCE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.2 10.3A7.5 7.5 0 0 1 12 6.2c2.3 0 4.2.9 5.5 2.5h2.7v4.5h-1.5c-.5 1.8-1.8 3.1-3.7 4v2h-2.7v-1.5H9.5v1.5H6.8v-2.8c-2-1-3.2-2.7-3.2-4.8 0-.5.1-.9.2-1.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.4 6.8 7.2 4.9l2.6.3M19.5 10.2l2-1.7M4.2 11.2H2.7M13.7 9.8h.1M8.5 16.5v2.7M15 16.8v2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_INVEST = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 15.5 10.4 12l2.3 1.9 4.2-5M14.2 8.9h2.7v2.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_INTEREST = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 15l6-6M9.1 9.2h.1M14.8 14.9h.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9.2" cy="9.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="14.8" r="1" fill="currentColor" stroke="none"/></svg>`;
+const ICON_DIVIDEND = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20v-8M12 15c-3.5 0-5.8-1.8-6.4-4.7 3.4-.3 5.6 1.1 6.4 4.7ZM12 12c.5-3.8 2.9-6.1 6.6-6.3-.1 3.8-2.5 6-6.6 6.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+const ICON_STOCK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 17v-4M11 17V9M15.5 17v-6M20 17V5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m5.5 9 4-3 4 1.5L19 3.8M15.8 3.5H19v3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-// Calendar SVG with month number embedded
+// Illustrated mini calendar icon, with a restrained seasonal accent per month
 function calIconSvg(monthNum) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#c8bfb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 2v4"/><path d="M16 2v4"/>
-    <rect width="18" height="18" x="3" y="4" rx="2"/>
-    <path d="M3 10h18"/>
-    <text x="12" y="19.5" font-size="7" font-family="'Noto Sans TC',sans-serif" font-weight="700" fill="#a09488" stroke="none" text-anchor="middle">${monthNum}</text>
+  const accents = ['#81947c','#8b9a7c','#a0a47a','#b0a078','#bd9a70','#b9866d','#b27d68','#a77d69','#8b8e71','#7e8d74','#738779','#788a7c'];
+  const accent = accents[(monthNum - 1) % accents.length];
+  return `<svg class="month-calendar-illustration" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 48 48" role="img" aria-label="${monthNum}月月曆">
+    <rect x="6" y="8" width="37" height="36" rx="8" fill="#fffdf8" stroke="#647b66" stroke-width="1.7"/>
+    <path d="M14 8h21a8 8 0 0 1 8 8v5H6v-5a8 8 0 0 1 8-8Z" fill="${accent}"/>
+    <path d="M16 5v7M33 5v7" stroke="#526b56" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M6 21.5h37" stroke="#d8dfd1" stroke-width="1"/>
+    <text x="24" y="37" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-size="17" font-weight="700" fill="#34483a">${monthNum}</text>
+    <circle cx="14" cy="29" r="1.1" fill="#c8d1c0"/><circle cx="34" cy="29" r="1.1" fill="#c8d1c0"/>
+    <circle cx="14" cy="37" r="1.1" fill="${accent}"/><circle cx="34" cy="37" r="1.1" fill="#c8d1c0"/>
+    <path d="M39 8c2-3 4-3 5-2-1 3-2 4-5 4" fill="#d9e2d1" stroke="#647b66" stroke-width=".8" stroke-linejoin="round"/>
   </svg>`;
 }
-
 // Donut chart — correct formula: income/(income+expense), expense/(income+expense)
 // Green=收入, Orange=支出; no centre text, icon-sized by default
 function donutSvg(incomePct, expensePct, size=36) {
@@ -760,7 +766,7 @@ function renderMonthView() {
       <!-- 年度總開銷 -->
       <div class="sum-card">
         <div class="sum-card-inner">
-          ${summaryIconCell(ICON_EXPENSE,'#fef3e6','#c96a10')}
+          ${summaryIconCell(ICON_EXPENSE,'#f5e8df','#a65336')}
           <div class="sum-card-content">
             <div class="sum-card-label">年度總開銷 <span class="ratio-badge">${incomeRatio}%</span></div>
             <div class="sum-card-val red">${fmtMoney(yd.expense)}</div>
@@ -771,7 +777,7 @@ function renderMonthView() {
       <!-- 年收入 (綠色圖示, 深黑數字) -->
       <div class="sum-card">
         <div class="sum-card-inner">
-          ${summaryIconCell(ICON_INCOME,'#eaf6ec','#2d8a3e')}
+          ${summaryIconCell(ICON_INCOME,'#e4eee2','#3e7048')}
           <div class="sum-card-content">
             <div class="sum-card-label">年收入（含投資）</div>
             <div class="sum-card-val" style="color:${DARK}">${fmtMoney(yd.totalIncome)}</div>
@@ -782,9 +788,9 @@ function renderMonthView() {
       <!-- 年度剩餘 (綠色圖示, 深黑數字) -->
       <div class="sum-card">
         <div class="sum-card-inner">
-          ${summaryIconCell(ICON_BALANCE,'#eaf6ec','#2d8a3e')}
+          ${summaryIconCell(ICON_BALANCE,'#e4eee2','#3e7048')}
           <div class="sum-card-content">
-            <div class="sum-card-label">年度剩餘存款 <span class="ratio-badge">${saveRatio}%</span></div>
+            <div class="sum-card-label">年度剩餘 <span class="ratio-badge">${saveRatio}%</span></div>
             <div class="sum-card-val ${yd.balance<0?'red':''}" style="${yd.balance>=0?'color:'+DARK:''}">${fmtMoney(yd.balance)}</div>
           </div>
         </div>
@@ -810,7 +816,7 @@ function renderMonthView() {
       <!-- 年總投資報酬 -->
       <div class="sum-card">
         <div class="sum-card-inner">
-          ${summaryIconCell(ICON_INVEST,'#eef2fb','#213971')}
+          ${summaryIconCell(ICON_INVEST,'#e8eee8','#49685b')}
           <div class="sum-card-content">
             <div class="sum-card-label">年總投資報酬</div>
             <div class="sum-card-val" style="color:${DEEP_BLUE}">${fmtMoney(yd.investTotal)}</div>
@@ -821,7 +827,7 @@ function renderMonthView() {
       <!-- 年利息 -->
       <div class="sum-card">
         <div class="sum-card-inner">
-          ${summaryIconCell(ICON_INTEREST,'#eef2fb','#213971')}
+          ${summaryIconCell(ICON_INTEREST,'#e8eee8','#49685b')}
           <div class="sum-card-content">
             <div class="sum-card-label">年利息</div>
             <div class="sum-card-val" style="color:${DEEP_BLUE}">${fmtMoney(yd.interest)}</div>
@@ -832,7 +838,7 @@ function renderMonthView() {
       <!-- 年股息 -->
       <div class="sum-card">
         <div class="sum-card-inner">
-          ${summaryIconCell(ICON_INTEREST,'#eef2fb','#213971')}
+          ${summaryIconCell(ICON_DIVIDEND,'#e8eee8','#49685b')}
           <div class="sum-card-content">
             <div class="sum-card-label">年股息</div>
             <div class="sum-card-val" style="color:${DEEP_BLUE}">${fmtMoney(yd.dividend)}</div>
@@ -843,7 +849,7 @@ function renderMonthView() {
       <!-- 年獲利(股票) -->
       <div class="sum-card">
         <div class="sum-card-inner">
-          ${summaryIconCell(ICON_STOCK,'#eef2fb','#213971')}
+          ${summaryIconCell(ICON_STOCK,'#e8eee8','#49685b')}
           <div class="sum-card-content">
             <div class="sum-card-label">年獲利（股票）</div>
             <div class="sum-card-val ${yd.stockGain<0?'red':''}" style="${yd.stockGain>=0?'color:'+DEEP_BLUE:''}">${fmtMoney(yd.stockGain)}</div>
@@ -854,30 +860,53 @@ function renderMonthView() {
     </div>`;
 }
 
-// Change 3: Month detail – renamed labels + colour per spec
+// Month detail – monthly journal summary, grouped into cash flow and investments
 function openMonthDetail(y, m) {
-  const md=getMonthData(y,m);
-  document.getElementById('month-detail-title').textContent=`${y}年${m+1}月 詳細`;
-  const body=document.getElementById('month-detail-body');
-
-  // [label, value, colorVar]
-  const rows=[
-    ['每月常態收入',   md.income,      'var(--green)'],
-    ['每月支出總和',   md.expense,     'var(--red)'],
-    ['每月存款利息',   md.interest,    'var(--invest-blue)'],
-    ['每月被動股息',   md.dividend,    'var(--invest-blue)'],
-    ['每月市場獲利',   md.stockGain,   md.stockGain<0?'var(--red)':'var(--invest-blue)'],
-    ['每月投資總獲利', md.investTotal, md.investTotal<0?'var(--red)':'var(--invest-blue)'],
-    ['每月總餘額',     md.balance,     md.balance<0?'var(--red)':'var(--text)'],
-  ];
-
-  body.innerHTML=rows.map(([label,val,colorVar])=>`
+  const md = getMonthData(y, m);
+  document.getElementById('month-detail-title').textContent = '月份摘要';
+  const body = document.getElementById('month-detail-body');
+  const balanceColor = md.balance < 0 ? 'var(--red)' : 'var(--text)';
+  const monthRow = (mark, label, value, tone) => `
     <div class="month-detail-row">
-      <span class="month-detail-label">${label}</span>
-      <span class="month-detail-value" style="color:${colorVar}">${fmtMoney(val)}</span>
-    </div>`).join('');
+      <span class="month-detail-left">
+        <span class="month-detail-mark ${tone}">${mark}</span>
+        <span class="month-detail-label">${label}</span>
+      </span>
+      <span class="month-detail-value amount-${tone} ${value < 0 ? 'is-negative' : ''}">${fmtMoney(value)}</span>
+    </div>`;
 
-  document.getElementById('month-detail-modal').style.display='flex';
+  body.innerHTML = `
+    <div class="month-detail-hero">
+      <div class="month-detail-art">${calIconSvg(m + 1)}</div>
+      <div class="month-detail-heading-wrap">
+        <div class="month-detail-eyebrow">MONTHLY NOTE</div>
+        <div class="month-detail-heading">${y}年${m + 1}月</div>
+        <div class="month-detail-caption">本月收支與投資整理</div>
+      </div>
+    </div>
+    <section class="month-balance-card">
+      <div class="month-balance-top"><span class="month-balance-label">本月總餘額</span><span class="month-balance-mark">月結</span></div>
+      <div class="month-balance-value" style="color:${balanceColor}">${fmtMoney(md.balance)}</div>
+      <div class="month-balance-caption">收入、支出與投資損益合計</div>
+    </section>
+    <section class="month-detail-group">
+      <div class="month-detail-group-title"><span>收支</span><span class="month-detail-group-note">CASH FLOW</span></div>
+      <div class="month-detail-list">
+        ${monthRow('+', '常態收入', md.income, 'income')}
+        ${monthRow('+', '支出總和', md.expense, 'expense')}
+      </div>
+    </section>
+    <section class="month-detail-group">
+      <div class="month-detail-group-title"><span>投資</span><span class="month-detail-group-note">INVESTMENT</span></div>
+      <div class="month-detail-list">
+        ${monthRow('利', '存款利息', md.interest, 'invest')}
+        ${monthRow('息', '被動股息', md.dividend, 'invest')}
+        ${monthRow('↗', '市場獲利', md.stockGain, md.stockGain < 0 ? 'expense' : 'invest')}
+        ${monthRow('合', '投資總獲利', md.investTotal, md.investTotal < 0 ? 'expense' : 'invest')}
+      </div>
+    </section>`;
+
+  document.getElementById('month-detail-modal').style.display = 'flex';
 }
 function closeMonthDetailModal(e) {
   if (!e||e.target===document.getElementById('month-detail-modal'))
@@ -1952,3 +1981,11 @@ function addSettingsButton() {
   btn.onclick=openSettings;
   tabs.appendChild(btn);
 }
+
+
+
+
+
+
+
+
