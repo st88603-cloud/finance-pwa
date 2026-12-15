@@ -1967,6 +1967,10 @@ function closePortDetailModal(e) {
 }
 
 // ===== INIT =====
+// Prevent legacy iOS Safari pinch gestures; touch-action:pan-y keeps vertical scrolling available.
+document.addEventListener('gesturestart', e => e.preventDefault(), { passive:false });
+document.addEventListener('gesturechange', e => e.preventDefault(), { passive:false });
+document.addEventListener('gestureend', e => e.preventDefault(), { passive:false });
 document.addEventListener('DOMContentLoaded',()=>{
   document.querySelector('.top-tabs').addEventListener('contextmenu',e=>{e.preventDefault();openSettings();});
   addSettingsButton();
@@ -1981,6 +1985,7 @@ function addSettingsButton() {
   btn.onclick=openSettings;
   tabs.appendChild(btn);
 }
+
 
 
 

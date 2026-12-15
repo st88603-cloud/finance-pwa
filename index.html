@@ -859,6 +859,16 @@
     @media (max-width:380px) {
       .cal-header, .month-year-header { grid-template-columns:34px minmax(0,1fr) 34px; }
     }
+    /* Keep summary cards aligned with the app-wide vertical-scroll-only touch behavior */
+    #month-stats .stat-item, #month-stats .stat-item *,
+    #year-summary .sum-card, #year-summary .sum-card * {
+      touch-action:pan-y;
+    }
+    /* Mobile-app gesture policy: vertical scrolling stays enabled, page zoom is disabled */
+    html, body, #app, .view, .modal-overlay, .modal { touch-action:pan-y; }
+    @media (max-width:600px) {
+      input, select, textarea { font-size:16px !important; }
+    }
   </style>
 </head>
 <body>
@@ -1017,6 +1027,9 @@
 <script src="app.js"></script>
 </body>
 </html>
+
+
+
 
 
 
