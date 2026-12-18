@@ -16,7 +16,7 @@ let pendingRecordType = 'expense';
 //                         any field can be null/undefined = "not set"
 //                         if manualYears[year] exists, getYearData/getAsset use it directly (no calculation)
 // presets / incomePresets / interestPresets / dividendPresets = global preset name arrays
-// dayColors[YYYY-MM-DD] = 'green'|'blue'|'yellow'
+// dayColors[YYYY-MM-DD] = 'green'|'blue'|'yellow'|'purple'
 // sheetUrl / portfolioCache
 
 function loadData() {
@@ -294,6 +294,7 @@ function renderDayModalBody() {
         <div class="color-opt green  ${curColor==='green' ?'selected':''}" onclick="setDayColor('green')"  title="淺綠"></div>
         <div class="color-opt blue   ${curColor==='blue'  ?'selected':''}" onclick="setDayColor('blue')"   title="淺藍"></div>
         <div class="color-opt yellow ${curColor==='yellow'?'selected':''}" onclick="setDayColor('yellow')" title="淺黃"></div>
+        <div class="color-opt purple ${curColor==='purple'?'selected':''}" onclick="setDayColor('purple')" title="淺紫"></div>
       </div>
     </div>
     <div class="divider"></div>`;
@@ -915,92 +916,102 @@ function closeMonthDetailModal(e) {
 
 // ===== YEAR VIEW =====
 function renderYearView() {
-  const years  = getAllRecordYears();
+  const years = getAllRecordYears().sort((a,b)=>b-a);
   const tableEl = document.getElementById('year-table');
   const irrList = [];
-
-  // Build card list instead of table
   let cardsHtml = '';
+
   for (const y of years) {
-    const yd    = getYearData(y);
+    const yd = getYearData(y);
     const asset = getAsset(y);
-    const base  = asset - yd.investTotal;
-    const irr   = base > 0 ? (yd.investTotal / base * 100) : 0;
+    const base = asset - yd.investTotal;
+    const irr = base > 0 ? (yd.investTotal / base * 100) : 0;
     irrList.push(irr);
 
-    const assetColor  = '#213971';
-    const investColor = yd.investTotal < 0 ? '#b03020' : '#213971';
-    const balColor    = yd.balance < 0    ? '#b03020' : '#1e6e2e';
-    const irrColor    = irr < 0           ? '#b03020' : '#213971';
+    const assetColor = '#49685b';
+    const investColor = yd.investTotal < 0 ? '#a65336' : '#49685b';
+    const balColor = yd.balance < 0 ? '#a65336' : '#39734a';
+    const irrColor = irr < 0 ? '#a65336' : '#49685b';
 
     cardsHtml += `
-    <div class="yr-card" id="yr-card-${y}">
-      <!-- Main row (always visible) -->
-      <div class="yr-main" onclick="toggleYrDetail(${y})">
-        <div class="yr-main-year">${y}</div>
-        <div class="yr-main-col">
-          <div class="yr-col-label">資產</div>
-          <div class="yr-col-val" style="color:${assetColor}">${fmtMoney(asset)}</div>
-        </div>
-        <div class="yr-main-col">
-          <div class="yr-col-label">年投資報酬</div>
-          <div class="yr-col-val" style="color:${investColor}">${fmtMoney(yd.investTotal)}</div>
-        </div>
-        <div class="yr-main-col">
-          <div class="yr-col-label">IRR</div>
-          <div class="yr-col-val" style="color:${irrColor}">${irr.toFixed(2)}%</div>
-        </div>
-        <div class="yr-chevron" id="yr-chev-${y}">▼</div>
-      </div>
-      <!-- Detail row (hidden by default) -->
-      <div class="yr-detail" id="yr-detail-${y}" style="display:none">
-        <div class="yr-detail-grid">
-          <div class="yr-detail-item">
-            <div class="yr-col-label">年收入</div>
-            <div class="yr-col-val" style="color:#1e6e2e">${fmtMoney(yd.totalIncome)}</div>
+      <article class="yr-card" id="yr-card-${y}">
+        <div class="yr-main" onclick="toggleYrDetail(${y})">
+          <div class="yr-main-head">
+            <div class="yr-main-year">${y}<span>年度</span></div>
+            <div class="yr-main-caption">年度資產摘要</div>
+            <div class="yr-chevron" id="yr-chev-${y}">⌄</div>
           </div>
-          <div class="yr-detail-item">
-            <div class="yr-col-label">年度開銷</div>
-            <div class="yr-col-val" style="color:#b03020">${fmtMoney(yd.expense)}</div>
-          </div>
-          <div class="yr-detail-item">
-            <div class="yr-col-label">年度剩餘</div>
-            <div class="yr-col-val" style="color:${balColor}">${fmtMoney(yd.balance)}</div>
+          <div class="yr-main-metrics">
+            <div class="yr-main-col">
+              <div class="yr-col-label">資產</div>
+              <div class="yr-col-val" style="color:${assetColor}">${fmtMoney(asset)}</div>
+            </div>
+            <div class="yr-main-col">
+              <div class="yr-col-label">年投資報酬</div>
+              <div class="yr-col-val" style="color:${investColor}">${fmtMoney(yd.investTotal)}</div>
+            </div>
+            <div class="yr-main-col">
+              <div class="yr-col-label">IRR</div>
+              <div class="yr-col-val" style="color:${irrColor}">${irr.toFixed(2)}%</div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>`;
+        <div class="yr-detail" id="yr-detail-${y}" style="display:none">
+          <div class="yr-detail-grid">
+            <div class="yr-detail-item">
+              <div class="yr-col-label">年收入</div>
+              <div class="yr-col-val" style="color:#39734a">${fmtMoney(yd.totalIncome)}</div>
+            </div>
+            <div class="yr-detail-item">
+              <div class="yr-col-label">年度開銷</div>
+              <div class="yr-col-val" style="color:#a65336">${fmtMoney(yd.expense)}</div>
+            </div>
+            <div class="yr-detail-item">
+              <div class="yr-col-label">年度剩餘</div>
+              <div class="yr-col-val" style="color:${balColor}">${fmtMoney(yd.balance)}</div>
+            </div>
+          </div>
+        </div>
+      </article>`;
   }
 
-  // Replace table with card list
   tableEl.innerHTML = '';
   tableEl.style.display = 'none';
 
-  // Remove old card container if exists
   let cardContainer = document.getElementById('yr-card-container');
   if (cardContainer) cardContainer.remove();
   cardContainer = document.createElement('div');
   cardContainer.id = 'yr-card-container';
-  cardContainer.style.cssText = 'padding:10px 12px 4px';
   cardContainer.innerHTML = cardsHtml;
   tableEl.parentElement.insertBefore(cardContainer, tableEl);
 
-  // IRR average + buttons bar
-  const avgIrr = irrList.length ? (irrList.reduce((s,v)=>s+v,0)/irrList.length).toFixed(2) : 0;
+  const avgIrr = irrList.length ? (irrList.reduce((s,v)=>s+v,0) / irrList.length).toFixed(2) : '0.00';
   const existingMeta = document.getElementById('year-meta');
   if (existingMeta) existingMeta.remove();
-  const meta = document.createElement('div');
+  const meta = document.createElement('section');
   meta.id = 'year-meta';
-  meta.style.cssText = 'padding:8px 12px 16px;font-size:12px;color:var(--text2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px';
+  meta.className = 'year-tools-card';
   meta.innerHTML = `
-    <span>歷年 IRR 平均：<b style="color:#213971;font-family:var(--mono);font-size:14px">${avgIrr}%</b></span>
-    <div style="display:flex;gap:8px">
-      <button onclick="openManualYearModal()" style="padding:8px 14px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:var(--radius-sm);font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer">✏️ 輸入歷史資料</button>
-      <button onclick="openAssetChart()" style="padding:8px 14px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer">📈 資產線圖</button>
+    <div class="year-tools-heading">
+      <div><div class="year-tools-eyebrow">YEARLY OVERVIEW</div><div class="year-tools-title">年度總覽</div></div>
+      <span class="year-tools-count">${years.length} 年資料</span>
+    </div>
+    <div class="year-tools-irr">
+      <span>歷年 IRR 平均</span>
+      <strong>${avgIrr}%</strong>
+    </div>
+    <div class="year-tools-actions">
+      <button type="button" class="year-tool-btn secondary" onclick="openManualYearModal()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M14 4l6 6M10 14l9-9 2 2-9 9-3 1z"/></svg>
+        <span>輸入歷史資料</span>
+      </button>
+      <button type="button" class="year-tool-btn primary" onclick="openAssetChart()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 17v-4M11 17V9M15.5 17v-6M20 17V5M5.5 9l4-3 4 1.5L19 3.8M15.8 3.5H19v3.2"/></svg>
+        <span>資產線圖</span>
+      </button>
     </div>`;
-  tableEl.parentElement.appendChild(meta);
+  tableEl.parentElement.insertBefore(meta, cardContainer);
 }
-
 function toggleYrDetail(y) {
   const detail = document.getElementById(`yr-detail-${y}`);
   const chev   = document.getElementById(`yr-chev-${y}`);
@@ -1083,15 +1094,21 @@ function renderManualYearList() {
     }).join('');
 }
 
+function parseManualYearField(id) {
+  const raw = String(document.getElementById(id)?.value ?? '').trim();
+  if (!raw) return null;
+  const value = Number(raw.replace(/[，,\s]/g, ''));
+  return Number.isFinite(value) ? value : null;
+}
 function saveManualYear() {
   const y = parseInt(document.getElementById('my-year')?.value);
   if (!y || y < 1900 || y > 2100) { showToast('請輸入有效年份'); return; }
-  const income      = parseInput('my-income');
-  const expense     = parseInput('my-expense');
-  const balance     = parseInput('my-balance');
-  const investTotal = parseInput('my-invest');
-  const asset       = parseInput('my-asset');
-  if (income===null && expense===null && asset===null && investTotal===null) {
+  const income      = parseManualYearField('my-income');
+  const expense     = parseManualYearField('my-expense');
+  const balance     = parseManualYearField('my-balance');
+  const investTotal = parseManualYearField('my-invest');
+  const asset       = parseManualYearField('my-asset');
+  if (income===null && expense===null && balance===null && asset===null && investTotal===null) {
     showToast('請至少填入一個欄位'); return;
   }
   if (!DB.manualYears[y]) DB.manualYears[y] = {};
@@ -1923,45 +1940,59 @@ function parseSheetCSV(text) {
 
 function openPortDetail() {
   const cache = DB.portfolioCache || { rows:[] };
-  const rows  = cache.rows || [];
-  const body  = document.getElementById('port-detail-body');
+  const rows = cache.rows || [];
+  const body = document.getElementById('port-detail-body');
+  const totalCost = rows.reduce((s,r)=>s+(Number(r.cost)||0),0);
+  const totalCurrent = rows.reduce((s,r)=>s+(Number(r.current)||0),0);
+  const totalGain = totalCurrent - totalCost;
+  const totalGainPct = totalCost > 0 ? (totalGain / totalCost * 100) : 0;
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
-  const totalCost    = rows.reduce((s,r) => s+(Number(r.cost)||0),    0);
-  const totalCurrent = rows.reduce((s,r) => s+(Number(r.current)||0), 0);
+  const holdingCards = rows.map(r => {
+    const cost = Number(r.cost) || 0;
+    const current = Number(r.current) || 0;
+    const gain = current - cost;
+    const gainPct = cost > 0 ? gain / cost * 100 : null;
+    const currentPct = totalCurrent > 0 ? Math.max(0, current / totalCurrent * 100) : 0;
+    const gainClass = gain >= 0 ? 'gain' : 'loss';
+    const pctLabel = gainPct === null ? '—' : `${gainPct >= 0 ? '+' : ''}${gainPct.toFixed(1)}%`;
+    return `
+      <article class="port-holding-card ${gain > 0 ? 'is-gain' : gain < 0 ? 'is-loss' : ''}">
+        <div class="port-holding-head">
+          <div class="port-holding-ident">
+            <div class="port-holding-name">${escapeHTML(r.name)}</div>
+            <span class="cat-badge">${escapeHTML(r.category || '其他')}</span>
+          </div>
+          <span class="port-holding-return ${gainClass}">${pctLabel}</span>
+        </div>
+        <div class="port-holding-current">
+          <span>目前市值</span>
+          <strong>${fmtMoney(current)}</strong>
+        </div>
+        <div class="port-holding-meta">
+          <div><span>成本</span><b>${fmtMoney(cost)}</b></div>
+          <div><span>損益</span><b class="${gainClass}">${gain >= 0 ? '+' : ''}${fmtMoney(gain)}</b></div>
+          <div><span>配置占比</span><b>${currentPct.toFixed(1)}%</b></div>
+        </div>
+        <div class="port-allocation-track"><span style="width:${Math.min(currentPct,100).toFixed(2)}%"></span></div>
+      </article>`;
+  }).join('');
 
-  let html = `<div style="overflow-x:auto">
-    <table class="port-detail-table">
-      <thead><tr>
-        <th>項目</th><th>類別</th><th style="text-align:right">成本</th><th style="text-align:right">現價</th><th style="text-align:right">損益%</th>
-      </tr></thead><tbody>`;
+  body.innerHTML = `
+    <section class="port-detail-summary">
+      <div class="port-detail-summary-label">目前總市值</div>
+      <div class="port-detail-total">${fmtMoney(totalCurrent)}</div>
+      <div class="port-detail-summary-grid">
+        <div><span>總成本</span><b>${fmtMoney(totalCost)}</b></div>
+        <div><span>總損益</span><b class="${totalGain >= 0 ? 'gain' : 'loss'}">${totalGain >= 0 ? '+' : ''}${fmtMoney(totalGain)}</b></div>
+        <div><span>總報酬率</span><b class="${totalGainPct >= 0 ? 'gain' : 'loss'}">${totalGainPct >= 0 ? '+' : ''}${totalGainPct.toFixed(1)}%</b></div>
+      </div>
+    </section>
+    <div class="port-holdings-heading"><span>持有項目</span><span>${rows.length} 項</span></div>
+    <div class="port-holdings-list">${holdingCards || '<div class="port-empty">尚無投資項目</div>'}</div>`;
 
-  for (const r of rows) {
-    const costPct    = totalCost    > 0 ? (r.cost    / totalCost    * 100).toFixed(1) : 0;
-    const currentPct = totalCurrent > 0 ? (r.current / totalCurrent * 100).toFixed(1) : 0;
-    const gain       = r.current - r.cost;
-    const gainPct    = r.cost > 0 ? (gain / r.cost * 100).toFixed(1) : 0;
-    html += `<tr>
-      <td>${r.name}</td>
-      <td style="text-align:center"><span class="cat-badge">${r.category}</span></td>
-      <td>${fmtMoney(r.cost)}<br><small style="color:var(--text3)">${costPct}%</small></td>
-      <td>${fmtMoney(r.current)}<br><small style="color:var(--text3)">${currentPct}%</small></td>
-      <td class="${gain>=0?'gain':'loss'}">${gain>=0?'+':''}${gainPct}%</td>
-    </tr>`;
-  }
-
-  html += `</tbody>
-    <tfoot><tr style="font-weight:700">
-      <td colspan="2" style="font-family:var(--font);font-size:12px;color:var(--text)">合計</td>
-      <td>${fmtMoney(totalCost)}</td>
-      <td>${fmtMoney(totalCurrent)}</td>
-      <td class="${totalCurrent-totalCost>=0?'gain':'loss'}">${totalCost>0?(((totalCurrent-totalCost)/totalCost)*100).toFixed(1):0}%</td>
-    </tr></tfoot>
-  </table></div>`;
-
-  body.innerHTML = html;
   document.getElementById('port-detail-modal').style.display = 'flex';
-}
-function closePortDetailModal(e) {
+}function closePortDetailModal(e) {
   if (!e || e.target === document.getElementById('port-detail-modal'))
     document.getElementById('port-detail-modal').style.display = 'none';
 }
@@ -1985,6 +2016,9 @@ function addSettingsButton() {
   btn.onclick=openSettings;
   tabs.appendChild(btn);
 }
+
+
+
 
 
 

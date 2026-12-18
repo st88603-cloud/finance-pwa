@@ -873,6 +873,87 @@
     .reg-preset-manage { width:100%; min-width:0; }
     .reg-preset-manage .reg-preset-input { flex:1 1 0; width:0; min-width:0; }
     .reg-preset-manage .btn-sm.add { flex:0 0 auto; white-space:nowrap; }
+    /* Year page: tools first, then readable year cards */
+    .year-tools-card {
+      margin:0 0 12px;
+      padding:14px;
+      background:linear-gradient(145deg,#f1f2e9,#e8ecdf);
+      border:1px solid #d6ddcf;
+      border-radius:17px;
+      box-shadow:0 3px 10px rgba(53,65,48,.06);
+    }
+    .year-tools-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .year-tools-eyebrow { color:#65735f; font-family:var(--mono); font-size:8px; letter-spacing:1.3px; }
+    .year-tools-title { margin-top:2px; color:#303a30; font-size:15px; font-weight:700; }
+    .year-tools-count { padding:4px 8px; border-radius:20px; background:rgba(255,253,248,.72); color:#52634e; font-size:10px; }
+    .year-tools-irr { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:rgba(255,253,248,.8); border:1px solid #e1e4d9; border-radius:12px; }
+    .year-tools-irr span { color:#4e594a; font-size:12px; font-weight:600; }
+    .year-tools-irr strong { color:#405f49; font-family:var(--mono); font-size:20px; }
+    .year-tools-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:9px; }
+    .year-tool-btn { display:flex; align-items:center; justify-content:center; gap:7px; min-height:42px; padding:8px 6px; border-radius:11px; font-family:var(--font); font-size:11px; font-weight:700; cursor:pointer; }
+    .year-tool-btn svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
+    .year-tool-btn.secondary { color:#465446; background:#fffdf8; border:1px solid #d8ded2; }
+    .year-tool-btn.primary { color:#fffdf8; background:#55745d; border:1px solid #55745d; }
+    #yr-card-container { padding:0 0 4px !important; }
+    .yr-card { margin-bottom:10px; border-color:#dedfd4; border-radius:15px; box-shadow:0 2px 8px rgba(53,60,46,.05); }
+    .yr-main { display:block; padding:12px; }
+    .yr-main-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+    .yr-main-year { min-width:0; color:#354d39; font-size:19px; font-weight:800; }
+    .yr-main-year span { margin-left:3px; color:#65735f; font-size:10px; font-weight:600; }
+    .yr-main-caption { color:#667062; font-size:10px; }
+    .yr-chevron { margin-left:auto; color:#65735f; font-size:18px; line-height:1; }
+    .yr-main-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+    .yr-main-metrics .yr-main-col { min-width:0; align-items:flex-start; padding:8px 7px; background:#f5f4ec; border:1px solid #e8e6db; border-radius:10px; }
+    .yr-main-metrics .yr-col-label { color:#5e6759; font-size:9px; }
+    .yr-main-metrics .yr-col-val { max-width:100%; overflow:hidden; text-overflow:ellipsis; color:#30372f; font-size:11px; }
+    .yr-detail { background:#f2f1e9; }
+    .yr-detail-grid { gap:8px; }
+    .yr-detail-item { min-width:0; padding:8px 6px; background:#fffdf8; border:1px solid #e5e3d8; border-radius:10px; }
+    .year-view-inner { padding:10px 12px 16px; }
+
+    /* Portfolio details: compact mobile holding cards instead of a wide table */
+    .port-detail-summary { margin-bottom:14px; padding:15px; background:linear-gradient(145deg,#e9efe4,#f5f2e8); border:1px solid #d9e1d3; border-radius:16px; }
+    .port-detail-summary-label { color:#53624f; font-size:11px; font-weight:600; }
+    .port-detail-total { margin:4px 0 12px; color:#2d382d; font-family:var(--mono); font-size:24px; font-weight:700; }
+    .port-detail-summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+    .port-detail-summary-grid > div { display:flex; min-width:0; flex-direction:column; gap:4px; padding:8px 7px; background:rgba(255,253,248,.76); border:1px solid rgba(218,224,211,.9); border-radius:10px; }
+    .port-detail-summary-grid span { color:#5d6758; font-size:9px; }
+    .port-detail-summary-grid b { overflow:hidden; color:#30372f; font-family:var(--mono); font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+    .port-detail-summary-grid b.gain { color:#39734a; }
+    .port-detail-summary-grid b.loss { color:#a84235; }
+    .port-holdings-heading { display:flex; justify-content:space-between; align-items:center; margin:0 2px 8px; color:#354436; font-size:13px; font-weight:700; }
+    .port-holdings-heading span:last-child { color:#687263; font-size:10px; font-weight:500; }
+    .port-holdings-list { display:flex; flex-direction:column; gap:9px; }
+    .port-holding-card { padding:12px; background:#fffdf8; border:1px solid #e2e2d7; border-radius:14px; box-shadow:0 2px 6px rgba(53,60,46,.045); }
+    .port-holding-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+    .port-holding-ident { display:flex; min-width:0; flex-direction:column; align-items:flex-start; gap:5px; }
+    .port-holding-name { color:#2d342d; font-size:13px; font-weight:700; line-height:1.4; overflow-wrap:anywhere; }
+    .port-holding-card .cat-badge { max-width:100%; padding:3px 7px; background:#edf1e9; color:#50634e; border:1px solid #dfe6da; border-radius:20px; font-size:9px; line-height:1.35; white-space:normal; }
+    .port-holding-return { flex:0 0 auto; padding:4px 7px; background:#e8f0e6; border-radius:9px; font-family:var(--mono); font-size:11px; font-weight:700; }
+    .port-holding-return.loss { background:#f7e9e2; }
+    .port-holding-current { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:11px 0 8px; padding-bottom:8px; border-bottom:1px solid #ece9df; }
+    .port-holding-current span, .port-holding-meta span { color:#626b5e; font-size:10px; }
+    .port-holding-current strong { color:#2c352c; font-family:var(--mono); font-size:16px; }
+    .port-holding-meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .port-holding-meta > div { display:flex; min-width:0; flex-direction:column; gap:3px; }
+    .port-holding-meta b { overflow:hidden; color:#343a32; font-family:var(--mono); font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+    .port-holding-meta b.gain { color:#39734a; }
+    .port-holding-meta b.loss { color:#a84235; }
+    .port-allocation-track { height:4px; margin-top:9px; overflow:hidden; background:#ebece4; border-radius:5px; }
+    .port-allocation-track span { display:block; height:100%; background:#789174; border-radius:5px; }
+    .port-empty { padding:20px 12px; color:#586153; text-align:center; background:#fffdf8; border:1px dashed #d6d8cc; border-radius:13px; font-size:12px; }
+    @media (max-width:380px) {
+      .year-view-inner { padding:8px 9px 14px; }
+      .year-tools-card { padding:12px; }
+      .port-detail-summary { padding:12px; }
+      .port-detail-total { font-size:21px; }
+      .port-holding-card { padding:10px; }
+    }
+    /* Holding cards reflect profit and loss; zero retains the original paper color. */
+    .port-holding-card.is-gain { background:#edf5e9; border-color:#d3e4cb; }
+    .port-holding-card.is-loss { background:#fbede6; border-color:#efd8ca; }
+    .cal-day.color-purple { background:#dfccec; border-color:#c6a9d9; }
+    .color-opt.purple { background:#a17ab9; }
   </style>
 </head>
 <body>
@@ -1031,6 +1112,8 @@
 <script src="app.js"></script>
 </body>
 </html>
+
+
 
 
 

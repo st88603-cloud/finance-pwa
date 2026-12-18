@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaiji-v2.6';
+const CACHE_NAME = 'kaiji-v2.9';
 const ASSETS = [
   './',
   './index.html',
@@ -49,3 +49,6 @@ self.addEventListener('fetch', event => {
     })
   );
 });
+
+
+
